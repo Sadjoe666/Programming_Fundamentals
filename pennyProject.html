@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>McDonald's Penny Rounding Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #DA291C;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            background-color: #FFC72C;
+            color: #27251F;
+        }
+
+        .btn-calculate {
+            background-color: #DA291C;
+            color: white;
+        }
+
+        .btn-clear {
+            background-color: #27251F;
+            color: white;
+        }
+
+        .output {
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #fff;
+        }
+
+        .output p {
+            margin: 8px 0;
+        }
+
+        #subtotalDisplay {
+            font-weight: bold;
+        }
+
+        #roundedDisplay {
+            font-weight: bold;
+            color: #DA291C;
+        }
+
+        #differenceDisplay {
+            font-weight: bold;
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        .policy-note {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>McDonald's <br> Penny Policy</h1>
+        <p class="subtitle">Payment Calculator</p>
+
+        <label for="priceInput">Enter Item Price:</label>
+        <input type="number" id="priceInput" placeholder="0.00" step="0.01">
+
+        <div class="button-group">
+            <button class="btn-add" onclick="addPrice()">Add Price</button>
+            <button class="btn-calculate" onclick="calculateTotal()">Calculate Total</button>
+            <button class="btn-clear" onclick="clearTotal()">Clear Total</button>
+        </div>
+
+        <div class="output">
+            <p id="subtotalDisplay">Subtotal: $0.00</p>
+            <p id="originalDisplay"></p>
+            <p id="roundedDisplay"></p>
+            <p id="differenceDisplay"></p>
+        </div>
+
+    <script src="js/PennyRounding.js"></script>
+</body>
+</html>

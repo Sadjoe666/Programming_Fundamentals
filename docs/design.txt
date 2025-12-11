@@ -1,0 +1,134 @@
+// Problem Statement
+
+Calculate the total amount a customer owes based on McDonald’s new penny rounding policy.
+Users can enter multiple item prices. The program calculates the total, rounds it according to the policy,
+and shows the original total, rounded total, and difference.
+
+//Key Variables and Actions
+Nouns:
+item price
+total
+roundedTotal
+difference
+
+Verbs:
+add item
+calculate total
+apply rounding rules
+display results
+clear order
+
+
+//IPO
+
+Inputs
+
+Item price entered by the user
+Add Price button
+Calculate Total button
+Clear Total button
+
+Processing Steps
+Add Price: Add the entered price to the running total and display the subtotal
+Calculate Total: Apply penny rounding rules to total, calculate difference,
+display: original total, rounded total, and savings or additional cost
+Clear Total: Reset total, roundedTotal, and difference;
+
+Outputs
+Subtotal
+Rounded total
+Savings or extra cost
+
+//Pseudocode
+
+BEGIN Program
+
+    // Initialize variables
+    var total = 0
+    var roundedTotal = 0
+    var difference = 0
+
+    // Function to add a price to the total
+    FUNCTION addPrice(price)
+        total = total + price
+        DISPLAY "Subtotal: $" + total
+    END FUNCTION
+
+    // Function to calculate total with rounding
+    FUNCTION calculateTotal()
+        roundedTotal = getRoundedTotal(total)
+        difference = total - roundedTotal
+
+        DISPLAY "Original Total: $" + total
+        DISPLAY "Rounded Total: $" + roundedTotal
+
+        IF difference > 0 THEN
+            DISPLAY "You save: $" + difference
+        ELSE IF difference < 0 THEN
+            DISPLAY "Additional cost: $" + absolute value of difference
+        ELSE
+            DISPLAY "No change needed"
+        END IF
+    END FUNCTION
+
+    // Function to apply penny rounding rules
+    FUNCTION getRoundedTotal(amount)
+        var cents = (amount * 100) MOD 100
+        var adjust = 0
+
+        IF cents = 1 OR cents = 2 THEN
+            adjust = -cents
+        ELSE IF cents = 3 OR cents = 4 OR cents = 6 OR cents = 7 THEN
+            adjust = 5 - cents
+        ELSE IF cents = 8 OR cents = 9 THEN
+            adjust = 10 - cents
+        ELSE
+            adjust = 0
+        END IF
+
+        RETURN amount + adjust / 100
+    END FUNCTION
+
+    // Function to reset total
+    FUNCTION clearTotal()
+        total = 0
+        roundedTotal = 0
+        difference = 0
+        DISPLAY "Total cleared"
+    END FUNCTION
+
+END Program
+
+//TEST PLAN
+Test Plan 1
+Input: Add Price = 1.02 Calculate Total
+Expected Output:
+Subtotal: $1.02
+Rounded Total: $1.00
+Savings: $0.02
+Actual Output: fill in after running program
+
+Test Plan 2
+Input: Add Price = 2.03 Calculate Total
+Expected Output:
+Subtotal: $2.03
+Rounded Total: $2.05
+Additional cost: $0.02
+Actual Output: fill in after running program
+
+Test Plan 3
+Input: Add Price = 3.50 Calculate Total
+Expected Output:
+Subtotal: $3.50
+Rounded Total: $3.50
+No change needed
+Actual Output: fill in after running program
+
+Test Plan 4
+
+Input: Add Price = 1.99, Add Price = 2.77 Calculate Total
+Expected Output:
+Subtotal: $4.76
+Rounded Total: $4.75
+Savings: $0.01
+Actual Output: fill in after running program
